@@ -1,0 +1,409 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:PMingLiU;
+	panose-1:2 1 6 1 0 1 1 1 1 1;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:"Segoe UI Emoji";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+@font-face
+	{font-family:"\@PMingLiU";
+	panose-1:2 1 6 1 0 1 1 1 1 1;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:8.0pt;
+	margin-left:0in;
+	line-height:115%;
+	font-size:12.0pt;
+	font-family:"Calibri",sans-serif;}
+.MsoChpDefault
+	{font-family:"Calibri",sans-serif;}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US style='word-wrap:break-word'>
+
+<div class=WordSection1>
+
+<p class=MsoNormal>&lt;!DOCTYPE html&gt;</p>
+
+<p class=MsoNormal>&lt;html lang=&quot;en&quot;&gt;</p>
+
+<p class=MsoNormal>&lt;head&gt;</p>
+
+<p class=MsoNormal>    &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+
+<p class=MsoNormal>    &lt;meta name=&quot;viewport&quot;
+content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p>
+
+<p class=MsoNormal>    &lt;title&gt;Birthday Games&lt;/title&gt;</p>
+
+<p class=MsoNormal>    &lt;style&gt;</p>
+
+<p class=MsoNormal>        :root { --nyt-yellow: #f9d71c; --nyt-blue: #a2d2ff;
+--nyt-purple: #bb86fc; --nyt-green: #a0e4b0; }</p>
+
+<p class=MsoNormal>        body { font-family: 'Helvetica Neue', Helvetica,
+Arial, sans-serif; background: #fff; color: #1a1a1a; display: flex;
+flex-direction: column; align-items: center; padding: 20px; }</p>
+
+<p class=MsoNormal>        .tab-container { margin-bottom: 20px; }</p>
+
+<p class=MsoNormal>        button.tab { padding: 10px 20px; cursor: pointer;
+border: 1px solid #ccc; background: white; font-weight: bold; }</p>
+
+<p class=MsoNormal>        button.tab.active { background: #1a1a1a; color:
+white; }</p>
+
+<p class=MsoNormal>        </p>
+
+<p class=MsoNormal>        /* Game Styles */</p>
+
+<p class=MsoNormal>        .game-section { display: none; max-width: 500px;
+width: 100%; text-align: center; }</p>
+
+<p class=MsoNormal>        .game-section.active { display: block; }</p>
+
+<p class=MsoNormal>        </p>
+
+<p class=MsoNormal>        /* Strands Grid */</p>
+
+<p class=MsoNormal>        .strands-grid { display: grid;
+grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 20px auto; }</p>
+
+<p class=MsoNormal>        .cell { aspect-ratio: 1; border: 2px solid #efefef;
+border-radius: 50%; display: flex; align-items: center; justify-content:
+center; font-weight: bold; cursor: pointer; user-select: none; font-size:
+1.1rem; }</p>
+
+<p class=MsoNormal>        .cell.selected { background-color: #e2e2e2; }</p>
+
+<p class=MsoNormal>        .cell.found-word { background-color:
+var(--nyt-blue); color: white; border-color: var(--nyt-blue); }</p>
+
+<p class=MsoNormal>        .cell.found-spangram { background-color:
+var(--nyt-yellow); color: black; border-color: var(--nyt-yellow); }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        /* Connections Grid */</p>
+
+<p class=MsoNormal>        .conn-grid { display: grid; grid-template-columns:
+repeat(4, 1fr); gap: 10px; margin: 20px 0; }</p>
+
+<p class=MsoNormal>        .conn-item { aspect-ratio: 1.2; background: #efefef;
+border-radius: 6px; display: flex; align-items: center; justify-content:
+center; font-size: 0.8rem; font-weight: bold; padding: 5px; cursor: pointer;
+text-transform: uppercase; }</p>
+
+<p class=MsoNormal>        .conn-item.selected { background: #5a5a5a; color:
+white; }</p>
+
+<p class=MsoNormal>        .solved-row { width: 100%; padding: 15px 0; margin:
+5px 0; border-radius: 6px; font-weight: bold; color: black; text-transform:
+uppercase; }</p>
+
+<p class=MsoNormal>    &lt;/style&gt;</p>
+
+<p class=MsoNormal>&lt;/head&gt;</p>
+
+<p class=MsoNormal>&lt;body&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;h1&gt;Birthday Puzzle Hub&lt;/h1&gt;</p>
+
+<p class=MsoNormal>    &lt;div class=&quot;tab-container&quot;&gt;</p>
+
+<p class=MsoNormal>        &lt;button class=&quot;tab active&quot;
+onclick=&quot;openGame('strands')&quot;&gt;Strands&lt;/button&gt;</p>
+
+<p class=MsoNormal>        &lt;button class=&quot;tab&quot;
+onclick=&quot;openGame('connections')&quot;&gt;Connections&lt;/button&gt;</p>
+
+<p class=MsoNormal>    &lt;/div&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;div id=&quot;strands&quot; class=&quot;game-section
+active&quot;&gt;</p>
+
+<p class=MsoNormal>        &lt;h2&gt;STRANDS&lt;/h2&gt;</p>
+
+<p class=MsoNormal>        &lt;p&gt;&lt;em&gt;&quot;You don't love
+me&quot;&lt;/em&gt;&lt;/p&gt;</p>
+
+<p class=MsoNormal>        &lt;div class=&quot;strands-grid&quot;
+id=&quot;sGrid&quot;&gt;&lt;/div&gt;</p>
+
+<p class=MsoNormal>        &lt;p id=&quot;sStatus&quot;&gt;Select letters to
+find words!&lt;/p&gt;</p>
+
+<p class=MsoNormal>        &lt;button
+onclick=&quot;checkStrands()&quot;&gt;Submit Word&lt;/button&gt;</p>
+
+<p class=MsoNormal>    &lt;/div&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;div id=&quot;connections&quot;
+class=&quot;game-section&quot;&gt;</p>
+
+<p class=MsoNormal>        &lt;h2&gt;CONNECTIONS&lt;/h2&gt;</p>
+
+<p class=MsoNormal>        &lt;p&gt;Create groups of four!&lt;/p&gt;</p>
+
+<p class=MsoNormal>        &lt;div
+id=&quot;solvedCategories&quot;&gt;&lt;/div&gt;</p>
+
+<p class=MsoNormal>        &lt;div class=&quot;conn-grid&quot;
+id=&quot;cGrid&quot;&gt;&lt;/div&gt;</p>
+
+<p class=MsoNormal>        &lt;button
+onclick=&quot;checkConnections()&quot;&gt;Submit Guess&lt;/button&gt;</p>
+
+<p class=MsoNormal>    &lt;/div&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;script&gt;</p>
+
+<p class=MsoNormal>        // --- TABS LOGIC ---</p>
+
+<p class=MsoNormal>        function openGame(name) {</p>
+
+<p class=MsoNormal>           
+document.querySelectorAll('.game-section').forEach(el =&gt;
+el.classList.remove('active'));</p>
+
+<p class=MsoNormal>            document.querySelectorAll('.tab').forEach(el
+=&gt; el.classList.remove('active'));</p>
+
+<p class=MsoNormal>           
+document.getElementById(name).classList.add('active');</p>
+
+<p class=MsoNormal>            event.currentTarget.classList.add('active');</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        // --- STRANDS LOGIC ---</p>
+
+<p class=MsoNormal>        // Hidden Words (Simplified for demo: just checks if
+selected letters form the word)</p>
+
+<p class=MsoNormal>        const strandsWords = [&quot;WORK&quot;,
+&quot;MEDITATION&quot;, &quot;BOLLYWOOD&quot;, &quot;IMBUSY&quot;,
+&quot;MOBILEPHONE&quot;, &quot;ELMOANDHOPPY&quot;];</p>
+
+<p class=MsoNormal>        const spangram = &quot;EXCUSESFORLOVE&quot;;</p>
+
+<p class=MsoNormal>        // Mock Grid (6x8 = 48 letters) - This is a jumble
+containing your words</p>
+
+<p class=MsoNormal>        const gridLetters =
+&quot;EXCUSESFORLOVEMOBILEPHONEWORKELMOANDHOPPYMEDITATIONBOLLYWOODIMBUSYXXXX&quot;.split(&quot;&quot;);</p>
+
+<p class=MsoNormal>        const sGrid = document.getElementById('sGrid');</p>
+
+<p class=MsoNormal>        </p>
+
+<p class=MsoNormal>        gridLetters.forEach(l =&gt; {</p>
+
+<p class=MsoNormal>            const d = document.createElement('div');</p>
+
+<p class=MsoNormal>            d.className = 'cell'; d.innerText = l;</p>
+
+<p class=MsoNormal>            d.onclick = () =&gt;
+d.classList.toggle('selected');</p>
+
+<p class=MsoNormal>            sGrid.appendChild(d);</p>
+
+<p class=MsoNormal>        });</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        function checkStrands() {</p>
+
+<p class=MsoNormal>            const sel =
+document.querySelectorAll('.cell.selected');</p>
+
+<p class=MsoNormal>            const word = Array.from(sel).map(e =&gt;
+e.innerText).join(&quot;&quot;);</p>
+
+<p class=MsoNormal>            if(word === spangram) {</p>
+
+<p class=MsoNormal>                sel.forEach(e =&gt; {
+e.classList.remove('selected'); e.classList.add('found-spangram'); });</p>
+
+<p class=MsoNormal>                document.getElementById('sStatus').innerText
+= &quot;SPANGRAM FOUND! <span style='font-family:"Segoe UI Emoji",sans-serif'>&#127775;</span>&quot;;</p>
+
+<p class=MsoNormal>            } else if(strandsWords.includes(word)) {</p>
+
+<p class=MsoNormal>                sel.forEach(e =&gt; {
+e.classList.remove('selected'); e.classList.add('found-word'); });</p>
+
+<p class=MsoNormal>                document.getElementById('sStatus').innerText
+= &quot;Found: &quot; + word;</p>
+
+<p class=MsoNormal>            } else {</p>
+
+<p class=MsoNormal>                alert(&quot;Not a word or wrong
+order!&quot;);</p>
+
+<p class=MsoNormal>                sel.forEach(e =&gt;
+e.classList.remove('selected'));</p>
+
+<p class=MsoNormal>            }</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        // --- CONNECTIONS LOGIC ---</p>
+
+<p class=MsoNormal>        const categories = [</p>
+
+<p class=MsoNormal>            { name: &quot;HAPPY ____&quot;, color:
+&quot;var(--nyt-yellow)&quot;, words: [&quot;COW&quot;, &quot;HORSE&quot;,
+&quot;FEET&quot;, &quot;MEAL&quot;] },</p>
+
+<p class=MsoNormal>            { name: &quot;TYPES OF YOGA&quot;, color:
+&quot;var(--nyt-purple)&quot;, words: [&quot;HOT YOGA&quot;, &quot;FLY
+YOGA&quot;, &quot;LAUGHTER YOGA&quot;, &quot;AERIAL YOGA&quot;] },</p>
+
+<p class=MsoNormal>            { name: &quot;VEG RESTAURANTS/CONCEPTS&quot;,
+color: &quot;var(--nyt-green)&quot;, words: [&quot;LIGHT VEG&quot;,
+&quot;AMITABHA VEG&quot;, &quot;GAIA VEG&quot;, &quot;AHIMSA VEG&quot;] },</p>
+
+<p class=MsoNormal>            { name: &quot;LAGOMORPHS (BUNNIES)&quot;, color:
+&quot;var(--nyt-blue)&quot;, words: [&quot;BUNNY&quot;, &quot;RABBIT&quot;,
+&quot;HARE&quot;, &quot;COTTONTAIL&quot;] }</p>
+
+<p class=MsoNormal>        ];</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        let wordsPool = categories.flatMap(c =&gt;
+c.words).sort(() =&gt; Math.random() - 0.5);</p>
+
+<p class=MsoNormal>        const cGrid = document.getElementById('cGrid');</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        function renderConnections() {</p>
+
+<p class=MsoNormal>            cGrid.innerHTML = '';</p>
+
+<p class=MsoNormal>            wordsPool.forEach(w =&gt; {</p>
+
+<p class=MsoNormal>                const d = document.createElement('div');</p>
+
+<p class=MsoNormal>                d.className = 'conn-item'; d.innerText = w;</p>
+
+<p class=MsoNormal>                d.onclick = () =&gt; {</p>
+
+<p class=MsoNormal>                    if(!d.classList.contains('selected')
+&amp;&amp; document.querySelectorAll('.conn-item.selected').length &gt;= 4)
+return;</p>
+
+<p class=MsoNormal>                    d.classList.toggle('selected');</p>
+
+<p class=MsoNormal>                };</p>
+
+<p class=MsoNormal>                cGrid.appendChild(d);</p>
+
+<p class=MsoNormal>            });</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        function checkConnections() {</p>
+
+<p class=MsoNormal>            const sel =
+document.querySelectorAll('.conn-item.selected');</p>
+
+<p class=MsoNormal>            if(sel.length !== 4) return;</p>
+
+<p class=MsoNormal>            const guess = Array.from(sel).map(e =&gt;
+e.innerText);</p>
+
+<p class=MsoNormal>            </p>
+
+<p class=MsoNormal>            const category = categories.find(c =&gt;
+c.words.every(w =&gt; guess.includes(w)));</p>
+
+<p class=MsoNormal>            </p>
+
+<p class=MsoNormal>            if(category) {</p>
+
+<p class=MsoNormal>                const solved =
+document.createElement('div');</p>
+
+<p class=MsoNormal>                solved.className = 'solved-row';</p>
+
+<p class=MsoNormal>                solved.style.backgroundColor =
+category.color;</p>
+
+<p class=MsoNormal>                solved.innerText = category.name + &quot;:
+&quot; + category.words.join(&quot;, &quot;);</p>
+
+<p class=MsoNormal>               
+document.getElementById('solvedCategories').appendChild(solved);</p>
+
+<p class=MsoNormal>                wordsPool = wordsPool.filter(w =&gt;
+!category.words.includes(w));</p>
+
+<p class=MsoNormal>                renderConnections();</p>
+
+<p class=MsoNormal>            } else {</p>
+
+<p class=MsoNormal>                alert(&quot;Wrong group!&quot;);</p>
+
+<p class=MsoNormal>                sel.forEach(e =&gt;
+e.classList.remove('selected'));</p>
+
+<p class=MsoNormal>            }</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>        renderConnections();</p>
+
+<p class=MsoNormal>    &lt;/script&gt;</p>
+
+<p class=MsoNormal>&lt;/body&gt;</p>
+
+<p class=MsoNormal>&lt;/html&gt;</p>
+
+</div>
+
+</body>
+
+</html>
